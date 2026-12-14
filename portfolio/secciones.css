@@ -1,0 +1,65 @@
+/* Proceso y herramientas */
+.pasos, .herramientas dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.5vw,46px);padding:0;list-style:none;margin:clamp(28px,3.8vw,60px) 0}
+.paso{display:flex;align-items:center;justify-content:space-between;color:var(--blue);font:500 14px Arial;letter-spacing:0;border-bottom:1px solid #c7c7c2;padding-bottom:16px}
+.paso svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pasos h3,.herramientas summary{font-size:clamp(25px,2.2vw,35px);letter-spacing:-.06em;line-height:1.08;margin:20px 0 10px;font-weight:bold}
+.pasos p,.herramientas dd{font-size:clamp(16px,1.26vw,20px);letter-spacing:-.025em;line-height:1.4;margin:0;color:#3b3b39}
+.herramientas{border-top:1px solid #aaa}
+.herramientas summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:14px;margin:0;padding:24px 0 0}
+.herramientas summary::-webkit-details-marker{display:none}
+.herramientas summary span{flex:none;width:22px;height:2px;background:var(--blue)}
+.herramientas summary span:after{content:'';display:block;width:100%;height:100%;background:var(--blue);transform:rotate(90deg)}
+.herramientas[open] summary span:after{display:none}
+.herramientas dl{grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0 0;row-gap:24px}
+.herramientas dt{font-size:clamp(18px,1.4vw,23px);font-weight:bold;letter-spacing:-.04em;margin-bottom:6px}
+@media(max-width:950px){.pasos,.herramientas dl{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){
+ .pasos,.herramientas dl{grid-template-columns:1fr;gap:22px}
+ .pasos li{display:grid;grid-template-columns:36px 1fr;gap:5px 15px}
+ .paso{grid-row:1/3;flex-direction:column;justify-content:start;gap:7px;border:0;padding:0;font-size:12px}
+ .paso svg{width:27px;height:27px}
+ .pasos h3{margin:0;font-size:23px}
+ .herramientas summary{font-size:22px}
+ .herramientas dl{margin-top:22px;gap:17px}
+}
+/* Visor sin marco. El tamaño se adapta a la proporción real del archivo. */
+html:has(#visor[open]){overflow:hidden}
+#visor{margin:auto;position:fixed;inset:0;padding:0;border:0;background:transparent;color:white;overflow:visible;max-width:none;max-height:none}
+#visor::backdrop{background:rgb(8 8 10 / 83%)}
+#visor figure{position:relative;margin:0;width:min(94vw,calc(92vh * var(--ratio)));width:min(94vw,calc(92dvh * var(--ratio)));aspect-ratio:var(--ratio)}
+#visor img,#visor video{display:block;width:100%;height:100%;object-fit:contain}
+#visor figcaption{position:absolute;inset:0 0 auto;padding:18px 48px 45px 16px;pointer-events:none;background:linear-gradient(#000a,transparent);text-shadow:0 1px 5px #0007}
+#visor small{font-size:11px;letter-spacing:.025em;font-weight:500;color:white;text-transform:uppercase;margin:0 0 3px}
+#visor h2{font-size:clamp(20px,2vw,28px);letter-spacing:-.04em;line-height:1.1}
+#cerrar{position:absolute;top:3px;right:2px;display:grid;place-items:center;width:44px;height:44px;color:white}
+#cerrar svg{width:19px;filter:drop-shadow(0 1px 3px #0007)}
+#cerrar:focus-visible{outline:2px solid white;outline-offset:-6px}
+@media(max-height:500px){#visor figcaption{padding:10px 36px 18px 10px}#visor h2{font-size:16px}#visor small{font-size:9px}}
+
+/* Selección de proyectos */
+#gallery {grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+#gallery[data-filtro="Todo"] {grid-template-columns:repeat(4,minmax(0,1fr))}
+#gallery .pieza {min-width:0;width:100%;overflow-wrap:anywhere}
+#gallery .art {background:#eeede8;aspect-ratio:1}
+#gallery .art img {object-fit:cover;object-position:center}
+#gallery .pieza:hover img {transform:none}
+#gallery .pieza:enabled:hover .art {outline:2px solid var(--blue);outline-offset:2px}
+#gallery[data-filtro="Todo"] .art {aspect-ratio:4/5}
+#gallery[data-filtro="Todo"] img {object-fit:cover;object-position:center 12%}
+#gallery[data-filtro="Todo"] [data-tipo="Web"] img {object-position:center top}
+#gallery[data-filtro="Reels"] .art {aspect-ratio:9/16}
+#gallery[data-filtro="Web"] .art {aspect-ratio:4/3}
+#gallery[data-filtro="Web"] .captura-larga img, #reels .captura-larga img {object-position:center top}
+#gallery button:disabled {cursor:default;color:#706f68}
+#visor.larga figure {width:min(94vw,960px);height:92vh;height:92dvh;aspect-ratio:auto}
+#visor.larga #media {overflow-y:auto;overscroll-behavior:contain}
+#visor.larga img {height:auto}
+#visor.larga figcaption {position:static;background:#141414;padding:9px 50px 9px 14px;order:-1}
+#visor.larga figure {display:flex;flex-direction:column}
+#visor.larga #media {min-height:0}
+#visor.larga h2 {font-size:18px}
+@media(max-width:760px){
+ #gallery,#gallery[data-filtro="Todo"] {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gallery[data-filtro="Web"] {grid-template-columns:1fr}
+ #filters{column-gap:clamp(10px,3vw,16px)}
+}

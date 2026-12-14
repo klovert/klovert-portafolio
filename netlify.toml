@@ -1,0 +1,4 @@
+[build]
+  base = "."
+  publish = "portfolio"
+  command = "test -s portfolio/index.html && test -s portfolio/contenido.js && test -s portfolio/secciones.css"
